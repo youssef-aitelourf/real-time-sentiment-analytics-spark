@@ -1,11 +1,12 @@
-# 🚀 Big Data Analytics - Social Media Sentiment Analysis
+# 🚀 Real-Time Sentiment Analytics with Apache Spark
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
 ![PySpark](https://img.shields.io/badge/PySpark-3.5-orange)
 ![Machine Learning](https://img.shields.io/badge/ML-Spark%20MLlib-green)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
+![Dataset](https://img.shields.io/badge/Dataset-1.6M%20Tweets-red)
 
-> **Projet Big Data professionnel** : Analyse de sentiment sur données massives de réseaux sociaux avec Apache Spark et Machine Learning distribué.
+> **Production-ready Big Data project**: Distributed sentiment analysis on 1.6M real tweets using Apache Spark, PySpark NLP, and Machine Learning (71% accuracy achieved).
 
 ---
 
@@ -104,15 +105,16 @@ graph LR
 ### Prérequis
 
 - Python 3.8+
-- Java 8 ou 11 (requis par Spark)
-- 4GB+ RAM recommandés
+- Java 8/11/17 (requis par Spark) - **Java 23 non supporté**
+- 4GB+ RAM recommandés pour dataset complet
+- 10GB+ espace disque pour les datasets
 
 ### Installation Rapide
 
 ```bash
 # Cloner le repository
-git clone https://github.com/votre-username/big-data-analytics-spark.git
-cd big-data-analytics-spark
+git clone https://github.com/youssef-aitelourf/real-time-sentiment-analytics-spark.git
+cd real-time-sentiment-analytics-spark
 
 # Créer un environnement virtuel
 python -m venv venv
@@ -122,21 +124,54 @@ venv\Scripts\activate  # Windows
 
 # Installer les dépendances
 pip install -r requirements.txt
+
+# OU utiliser le script d'installation automatique
+chmod +x setup.sh
+./setup.sh
+```
+
+### Vérifier l'installation Java
+
+```bash
+java -version
+# Doit afficher Java 8, 11 ou 17
+# Si Java 23+, suivre les instructions dans GETTING_STARTED.md
 ```
 
 ### Dépendances Principales
 
 ```txt
-pyspark==3.5.0
-pandas>=2.0.0
-numpy>=1.24.0
-matplotlib>=3.7.0
-seaborn>=0.12.0
-wordcloud>=1.9.0
-scikit-learn>=1.3.0
+pyspOption 1 : Utiliser des Datasets Réels (Recommandé)
+
+```bash
+# Télécharger le dataset Sentiment140 (1.6M tweets réels)
+python download_dataset.py
+# Choisir option 1 pour Sentiment140 (240MB)
+# OU option 2 pour Twitter Airline (3MB, plus rapide)
+
+# Exécuter le pipeline complet
+cd src
+python main_pipeline.py
 ```
 
----
+Le pipeline va automatiquement :
+- ✅ Détecter le dataset téléchargé
+- ✅ Charger 1.6M tweets en ~3 secondes
+- ✅ Appliquer le preprocessing NLP (nettoyage, tokenization)
+- ✅ Extraire 15+ features textuelles
+- ✅ Entraîner 3 modèles ML (Logistic Regression, Naive Bayes, Random Forest)
+- ✅ Générer des analyses et visualisations
+
+### Option 2 : Dataset Synthétique (Test rapide)
+
+```bash
+cd src
+python data_loader_social.py
+```
+
+Cela génère 100K posts synthétiques pour tester le pipeline rapidement.
+
+### 3. Pipeline Complet (Code)
 
 ## 🚀 Utilisation
 
@@ -244,13 +279,18 @@ python visualization.py
 
 **Modèles Disponibles :**
 - Logistic Regression
-- Naive Bayes
-- Random Forest
-- Linear SVM
+- Naive Bayessur Dataset Réel (1.6M tweets Sentiment140)
 
-**Métriques :**
-- Accuracy, Precision, Recall, F1-Score
-- Matrice de confusion
+| Modèle | Accuracy | F1-Score | Precision | Recall | Temps |
+|--------|----------|----------|-----------|--------|-------|
+| **🏆 Logistic Regression** | **71.02%** | 0.7102 | 0.7103 | 0.7102 | 26.8s |
+| **Naive Bayes** | 69.91% | 0.6991 | 0.6991 | 0.6991 | 10.8s |
+| **Random Forest** | 67.21% | 0.6718 | 0.6725 | 0.6721 | 91.2s |
+
+**Dataset :**
+- 📊 1,600,000 tweets chargés en 3.44s
+- 🧹 1,567,679 tweets conservés après nettoyage (98%)
+- 🎯 Train: 1,133,076 samples | Test: 282,661 samples
 - Comparaison automatique des modèles
 
 ### 5. **Visualisations** (`visualization.py`)
@@ -279,13 +319,13 @@ python visualization.py
 |-----------|-------|--------|---------|
 | Filter | 0.8s | 0.3s | 0.38x |
 | GroupBy + Agg | 1.2s | 0.6s | 0.50x |
-| Sorting | 2.1s | 1.4s | 0.67x |
-| Multiple Filters | 0.9s | 0.4s | 0.44x |
+| Sorting | 2du Dataset Sentiment140
 
-> 💡 **Note** : Spark devient plus performant sur datasets >1M lignes
-
-### Insights Business
-
+- 📊 **Distribution équilibrée** : 50% négatif, 50% positif (800K chacun)
+- 🧹 **Qualité des données** : 98% de tweets conservés après nettoyage
+- 🏷️ **Topics détectés** : 6 catégories (General, Tech, Politics, Finance, Entertainment, Sports)
+- ⚡ **Performance Spark** : Traitement de 1.6M tweets en quelques minutes
+- 🎯 **Best Model** : Logistic Regression avec 71% accuracy sur 282K tweets test
 - 📊 **62% de sentiments positifs** sur l'échantillon
 - 🕐 **Pic d'activité** : 18h-20h (heures de rush)
 - 📅 **Jour le plus actif** : Mercredi
@@ -354,12 +394,10 @@ python visualization.py
 
 ## 👨‍💻 Auteur
 
-**Votre Nom**  
+**Youssef Aitelourf**  
 Data Engineer | Big Data Specialist | NLP Enthusiast
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue)](https://linkedin.com/in/votre-profil)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-black)](https://github.com/votre-username)
-[![Email](https://img.shields.io/badge/Email-Contact-red)](mailto:votre.email@example.com)
+[![GitHub](https://img.shields.io/badge/GitHub-Follow-black)](https://github.com/youssef-aitelourf)
 
 ---
 
