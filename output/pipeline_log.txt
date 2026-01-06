@@ -1,0 +1,635 @@
+INFO:numexpr.utils:NumExpr defaulting to 8 threads.
+INFO:__main__:
+================================================================================
+INFO:__main__:🚀 DÉBUT DU PIPELINE COMPLET - SOCIAL MEDIA SENTIMENT ANALYSIS
+INFO:__main__:================================================================================
+
+INFO:data_loader_social:🚀 Initialisation de Spark pour Social Media Analytics...
+26/01/05 21:43:08 WARN Utils: Your hostname, Youssef.local resolves to a loopback address: 127.0.0.1; using 192.168.1.72 instead (on interface en0)
+26/01/05 21:43:08 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/01/05 21:43:08 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+INFO:data_loader_social:✅ Spark 3.5.3 - Prêt pour NLP distribué
+INFO:__main__:
+📥 ÉTAPE 1/5: Chargement des données...
+INFO:__main__:------------------------------------------------------------
+INFO:__main__:🎯 Utilisation du dataset Sentiment140 (1.6M tweets)
+INFO:data_loader_social:📥 Chargement du dataset Sentiment140...
+[Stage 0:>                                                          (0 + 8) / 8][Stage 0:=======>                                                   (1 + 7) / 8]                                                                                INFO:data_loader_social:✅ Chargé 1,600,000 tweets en 3.44s
+INFO:__main__:💡 Dataset réel détecté et chargé!
+INFO:data_loader_social:
+============================================================
+INFO:data_loader_social:📊 INFORMATIONS DU DATASET
+INFO:data_loader_social:============================================================
+INFO:data_loader_social:Lignes: 1,600,000
+INFO:data_loader_social:Colonnes: 6
+INFO:data_loader_social:
+🔍 Schéma:
+INFO:data_loader_social:
+👀 Aperçu (5 premières lignes):
+INFO:data_loader_social:
+📊 Distribution des sentiments:
+INFO:__main__:
+🔧 ÉTAPE 2/5: Preprocessing NLP...
+INFO:__main__:------------------------------------------------------------
+INFO:data_processing_nlp:
+============================================================
+INFO:data_processing_nlp:🚀 DÉBUT DU PIPELINE NLP
+INFO:data_processing_nlp:============================================================
+
+INFO:data_processing_nlp:🧹 Nettoyage du texte...
+[Stage 14:>                                                         (0 + 8) / 8][Stage 14:=======>                                                  (1 + 7) / 8]                                                                                INFO:data_processing_nlp:✅ Nettoyage terminé: 1,567,679 textes conservés
+INFO:data_processing_nlp:❌ Supprimé: 32,321 textes (2.02%)
+INFO:data_processing_nlp:🔤 Tokenization et suppression des stopwords...
+INFO:data_processing_nlp:✅ Tokenization terminée
+INFO:data_processing_nlp:⚙️ Extraction des features textuelles...
+INFO:data_processing_nlp:✅ Features textuelles extraites
+INFO:data_processing_nlp:🏷️  Détection des topics...
+INFO:data_processing_nlp:
+📊 Distribution des topics:
+[Stage 17:>                                                         (0 + 8) / 8]26/01/05 21:43:23 WARN GarbageCollectionMetrics: To enable non-built-in garbage collector(s) List(G1 Concurrent GC), users should configure it(them) to spark.eventLog.gcMetrics.youngGenerationGarbageCollectors or spark.eventLog.gcMetrics.oldGenerationGarbageCollectors
+[Stage 17:=======>                                                  (1 + 7) / 8][Stage 17:==============>                                           (2 + 6) / 8]                                                                                INFO:data_processing_nlp:
+============================================================
+INFO:data_processing_nlp:✅ PIPELINE NLP TERMINÉ
+INFO:data_processing_nlp:============================================================
+
+INFO:__main__:
+📊 ÉTAPE 3/5: Analyses exploratoires...
+INFO:__main__:------------------------------------------------------------
+INFO:sentiment_analysis:
+======================================================================
+INFO:sentiment_analysis:🚀 ANALYSE EXPLORATOIRE COMPLÈTE - SOCIAL MEDIA
+INFO:sentiment_analysis:======================================================================
+INFO:sentiment_analysis:
+============================================================
+INFO:sentiment_analysis:😊 ANALYSE DES SENTIMENTS
+INFO:sentiment_analysis:============================================================
+
+INFO:sentiment_analysis:📊 Distribution globale:
+[Stage 20:>                                                         (0 + 8) / 8][Stage 20:=======>                                                  (1 + 7) / 8][Stage 20:=====================>                                    (3 + 5) / 8]                                                                                [Stage 23:>                                                         (0 + 8) / 8][Stage 23:=======>                                                  (1 + 7) / 8][Stage 23:==============>                                           (2 + 6) / 8][Stage 23:===========================================>              (6 + 2) / 8]                                                                                INFO:sentiment_analysis:
+📏 Longueur moyenne du texte par sentiment:
+[Stage 26:>                                                         (0 + 8) / 8][Stage 26:=======>                                                  (1 + 7) / 8][Stage 26:==============>                                           (2 + 6) / 8][Stage 26:=====================>                                    (3 + 5) / 8]                                                                                [Stage 29:>                                                         (0 + 8) / 8][Stage 29:=======>                                                  (1 + 7) / 8][Stage 29:===========================================>              (6 + 2) / 8]                                                                                INFO:sentiment_analysis:
+============================================================
+INFO:sentiment_analysis:🏷️  ANALYSE DES TOPICS
+INFO:sentiment_analysis:============================================================
+
+INFO:sentiment_analysis:📊 Distribution des topics:
+[Stage 37:>                                                         (0 + 8) / 8][Stage 37:=======>                                                  (1 + 7) / 8][Stage 37:=====================>                                    (3 + 5) / 8]                                                                                INFO:sentiment_analysis:
+😊 Sentiment dominant par topic:
+[Stage 40:>                                                         (0 + 8) / 8][Stage 40:=======>                                                  (1 + 7) / 8][Stage 40:==============>                                           (2 + 6) / 8][Stage 40:=====================>                                    (3 + 5) / 8]                                                                                INFO:sentiment_analysis:
+🎯 Sentiment moyen par topic:
+[Stage 43:>                                                         (0 + 8) / 8][Stage 43:=======>                                                  (1 + 7) / 8][Stage 43:=====================>                                    (3 + 5) / 8]                                                                                [Stage 46:>                                                         (0 + 8) / 8][Stage 46:=======>                                                  (1 + 7) / 8][Stage 46:==================================================>       (7 + 1) / 8]                                                                                INFO:sentiment_analysis:
+============================================================
+INFO:sentiment_analysis:⏰ ANALYSE TEMPORELLE
+INFO:sentiment_analysis:============================================================
+
+WARNING:sentiment_analysis:⚠️ Colonne 'timestamp' non trouvée
+INFO:sentiment_analysis:
+============================================================
+INFO:sentiment_analysis:📈 ANALYSE D'ENGAGEMENT
+INFO:sentiment_analysis:============================================================
+
+WARNING:sentiment_analysis:⚠️ Colonnes d'engagement non trouvées
+INFO:sentiment_analysis:
+============================================================
+INFO:sentiment_analysis:🌐 COMPARAISON DES PLATEFORMES
+INFO:sentiment_analysis:============================================================
+
+WARNING:sentiment_analysis:⚠️ Colonne 'platform' non trouvée
+INFO:sentiment_analysis:
+============================================================
+INFO:sentiment_analysis:👥 ANALYSE DES UTILISATEURS
+INFO:sentiment_analysis:============================================================
+
+[Stage 54:>                                                         (0 + 8) / 8][Stage 54:=======>                                                  (1 + 7) / 8][Stage 54:==================================================>       (7 + 1) / 8]                                                                                [Stage 60:>                                                         (0 + 8) / 8][Stage 60:=======>                                                  (1 + 7) / 8][Stage 60:==============>                                           (2 + 6) / 8][Stage 60:====================================>                     (5 + 3) / 8]                                                                                INFO:sentiment_analysis:👤 Utilisateurs uniques: 608,515
+INFO:sentiment_analysis:📝 Posts totaux: 1,415,737
+INFO:sentiment_analysis:📊 Posts moyens par utilisateur: 2.33
+INFO:sentiment_analysis:
+🔥 Top 10 utilisateurs les plus actifs:
+[Stage 63:>                                                         (0 + 8) / 8][Stage 63:=======>                                                  (1 + 7) / 8][Stage 63:==================================================>       (7 + 1) / 8]                                                                                INFO:sentiment_analysis:
+============================================================
+INFO:sentiment_analysis:#️⃣ ANALYSE DES HASHTAGS
+INFO:sentiment_analysis:============================================================
+
+INFO:sentiment_analysis:📊 Distribution du nombre de hashtags:
+[Stage 66:>                                                         (0 + 8) / 8][Stage 66:=======>                                                  (1 + 7) / 8][Stage 66:===========================================>              (6 + 2) / 8]                                                                                INFO:sentiment_analysis:
+😊 Hashtags moyens par sentiment:
+[Stage 69:>                                                         (0 + 8) / 8][Stage 69:=======>                                                  (1 + 7) / 8][Stage 69:==============>                                           (2 + 6) / 8][Stage 69:===========================================>              (6 + 2) / 8]                                                                                INFO:sentiment_analysis:
+======================================================================
+INFO:sentiment_analysis:✅ ANALYSE EXPLORATOIRE TERMINÉE
+INFO:sentiment_analysis:======================================================================
+
+INFO:__main__:
+🤖 ÉTAPE 4/5: Machine Learning...
+INFO:__main__:------------------------------------------------------------
+INFO:ml_sentiment_classifier:🔧 Préparation des features ML...
+INFO:ml_sentiment_classifier:  📊 Création TF-IDF...
+INFO:ml_sentiment_classifier:  ✓ Features numériques: 9
+[Stage 72:>                                                         (0 + 8) / 8][Stage 72:=======>                                                  (1 + 7) / 8][Stage 72:==============>                                           (2 + 6) / 8][Stage 72:====================================>                     (5 + 3) / 8]                                                                                [Stage 74:>                                                         (0 + 8) / 8][Stage 74:=======>                                                  (1 + 7) / 8][Stage 74:==============>                                           (2 + 6) / 8][Stage 74:==================================================>       (7 + 1) / 8]                                                                                INFO:ml_sentiment_classifier:✅ Features prêtes pour ML
+INFO:ml_sentiment_classifier:📂 Division train/test (80%/20%)...
+[Stage 77:>                                                         (0 + 8) / 8][Stage 77:=======>                                                  (1 + 7) / 8][Stage 77:==================================================>       (7 + 1) / 8]                                                                                [Stage 80:>                                                         (0 + 8) / 8][Stage 80:=======>                                                  (1 + 7) / 8]                                                                                INFO:ml_sentiment_classifier:  - Train: 1,133,076 samples
+INFO:ml_sentiment_classifier:  - Test: 282,661 samples
+INFO:ml_sentiment_classifier:
+============================================================
+INFO:ml_sentiment_classifier:🏆 COMPARAISON DE MODÈLES
+INFO:ml_sentiment_classifier:============================================================
+
+INFO:ml_sentiment_classifier:
+────────────────────────────────────────────────────────────
+INFO:ml_sentiment_classifier:Test: logistic_regression
+INFO:ml_sentiment_classifier:────────────────────────────────────────────────────────────
+INFO:ml_sentiment_classifier:
+============================================================
+INFO:ml_sentiment_classifier:🤖 ENTRAÎNEMENT: LOGISTIC_REGRESSION
+INFO:ml_sentiment_classifier:============================================================
+
+INFO:ml_sentiment_classifier:⏳ Entraînement en cours...
+[Stage 83:>                                                         (0 + 8) / 8][Stage 83:=======>                                                  (1 + 7) / 8][Stage 83:==============>                                           (2 + 6) / 8][Stage 83:==================================================>       (7 + 1) / 8]                                                                                26/01/05 21:45:38 WARN InstanceBuilder: Failed to load implementation from:dev.ludovic.netlib.blas.JNIBLAS
+26/01/05 21:45:38 WARN InstanceBuilder: Failed to load implementation from:dev.ludovic.netlib.blas.VectorBLAS
+[Stage 85:>                                                         (0 + 8) / 8][Stage 85:=======>                                                  (1 + 7) / 8][Stage 85:==============>                                           (2 + 6) / 8]                                                                                INFO:ml_sentiment_classifier:✅ Entraînement terminé en 26.80s
+INFO:ml_sentiment_classifier:
+============================================================
+INFO:ml_sentiment_classifier:📊 ÉVALUATION DU MODÈLE
+INFO:ml_sentiment_classifier:============================================================
+
+INFO:ml_sentiment_classifier:🔮 Génération des prédictions...
+[Stage 219:>                                                        (0 + 8) / 8][Stage 219:=======>                                                 (1 + 7) / 8][Stage 219:==============>                                          (2 + 6) / 8][Stage 219:=================================================>       (7 + 1) / 8]                                                                                [Stage 221:>                                                        (0 + 8) / 8][Stage 221:=======>                                                 (1 + 7) / 8][Stage 221:=====================>                                   (3 + 5) / 8]                                                                                [Stage 223:>                                                        (0 + 8) / 8][Stage 223:=======>                                                 (1 + 7) / 8][Stage 223:============================>                            (4 + 4) / 8]                                                                                [Stage 225:>                                                        (0 + 8) / 8][Stage 225:=======>                                                 (1 + 7) / 8][Stage 225:=====================>                                   (3 + 5) / 8]                                                                                INFO:ml_sentiment_classifier:📈 MÉTRIQUES DE PERFORMANCE:
+
+INFO:ml_sentiment_classifier:  Accuracy:  0.7102 (71.02%)
+INFO:ml_sentiment_classifier:  F1-Score:  0.7102
+INFO:ml_sentiment_classifier:  Precision: 0.7103
+INFO:ml_sentiment_classifier:  Recall:    0.7102
+INFO:ml_sentiment_classifier:
+  ⚠️  Modèle acceptable (Accuracy > 65%)
+INFO:ml_sentiment_classifier:
+🔍 Matrice de confusion:
+[Stage 227:>                                                        (0 + 8) / 8][Stage 227:=======>                                                 (1 + 7) / 8][Stage 227:==============>                                          (2 + 6) / 8]                                                                                INFO:ml_sentiment_classifier:
+💬 Exemples de prédictions:
+
+[Stage 230:>                                                        (0 + 1) / 1]                                                                                INFO:ml_sentiment_classifier:
+────────────────────────────────────────────────────────────
+INFO:ml_sentiment_classifier:Test: naive_bayes
+INFO:ml_sentiment_classifier:────────────────────────────────────────────────────────────
+INFO:ml_sentiment_classifier:
+============================================================
+INFO:ml_sentiment_classifier:🤖 ENTRAÎNEMENT: NAIVE_BAYES
+INFO:ml_sentiment_classifier:============================================================
+
+INFO:ml_sentiment_classifier:⏳ Entraînement en cours...
+[Stage 231:>                                                        (0 + 8) / 8][Stage 231:=======>                                                 (1 + 7) / 8]                                                                                INFO:ml_sentiment_classifier:✅ Entraînement terminé en 10.84s
+INFO:ml_sentiment_classifier:
+============================================================
+INFO:ml_sentiment_classifier:📊 ÉVALUATION DU MODÈLE
+INFO:ml_sentiment_classifier:============================================================
+
+INFO:ml_sentiment_classifier:🔮 Génération des prédictions...
+[Stage 234:>                                                        (0 + 8) / 8][Stage 234:=======>                                                 (1 + 7) / 8]                                                                                [Stage 236:>                                                        (0 + 8) / 8][Stage 236:=======>                                                 (1 + 7) / 8][Stage 236:=====================>                                   (3 + 5) / 8]                                                                                [Stage 238:>                                                        (0 + 8) / 8][Stage 238:=======>                                                 (1 + 7) / 8][Stage 238:==============>                                          (2 + 6) / 8][Stage 238:==========================================>              (6 + 2) / 8]                                                                                [Stage 240:>                                                        (0 + 8) / 8][Stage 240:=======>                                                 (1 + 7) / 8][Stage 240:===================================>                     (5 + 3) / 8]                                                                                INFO:ml_sentiment_classifier:📈 MÉTRIQUES DE PERFORMANCE:
+
+INFO:ml_sentiment_classifier:  Accuracy:  0.6991 (69.91%)
+INFO:ml_sentiment_classifier:  F1-Score:  0.6991
+INFO:ml_sentiment_classifier:  Precision: 0.6991
+INFO:ml_sentiment_classifier:  Recall:    0.6991
+INFO:ml_sentiment_classifier:
+  ⚠️  Modèle acceptable (Accuracy > 65%)
+INFO:ml_sentiment_classifier:
+🔍 Matrice de confusion:
+[Stage 242:>                                                        (0 + 8) / 8][Stage 242:=======>                                                 (1 + 7) / 8][Stage 242:==============>                                          (2 + 6) / 8]                                                                                INFO:ml_sentiment_classifier:
+💬 Exemples de prédictions:
+
+[Stage 245:>                                                        (0 + 1) / 1]                                                                                INFO:ml_sentiment_classifier:
+────────────────────────────────────────────────────────────
+INFO:ml_sentiment_classifier:Test: random_forest
+INFO:ml_sentiment_classifier:────────────────────────────────────────────────────────────
+INFO:ml_sentiment_classifier:
+============================================================
+INFO:ml_sentiment_classifier:🤖 ENTRAÎNEMENT: RANDOM_FOREST
+INFO:ml_sentiment_classifier:============================================================
+
+INFO:ml_sentiment_classifier:⏳ Entraînement en cours...
+[Stage 246:>                                                        (0 + 1) / 1]                                                                                [Stage 247:>                                                        (0 + 8) / 8][Stage 247:=======>                                                 (1 + 7) / 8][Stage 247:==============>                                          (2 + 6) / 8]                                                                                [Stage 248:>                                                        (0 + 8) / 8][Stage 248:=======>                                                 (1 + 7) / 8][Stage 248:==========================================>              (6 + 2) / 8]                                                                                [Stage 250:>                                                        (0 + 8) / 8]26/01/05 21:48:32 WARN MemoryStore: Not enough space to cache rdd_868_5 in memory! (computed 66.5 MiB so far)
+26/01/05 21:48:32 WARN MemoryStore: Not enough space to cache rdd_868_3 in memory! (computed 2.4 MiB so far)
+26/01/05 21:48:32 WARN MemoryStore: Not enough space to cache rdd_868_1 in memory! (computed 3.6 MiB so far)
+26/01/05 21:48:32 WARN BlockManager: Persisting block rdd_868_5 to disk instead.
+26/01/05 21:48:32 WARN BlockManager: Persisting block rdd_868_3 to disk instead.
+26/01/05 21:48:32 WARN BlockManager: Persisting block rdd_868_1 to disk instead.
+26/01/05 21:48:32 WARN MemoryStore: Not enough space to cache rdd_868_2 in memory! (computed 3.6 MiB so far)
+26/01/05 21:48:32 WARN BlockManager: Persisting block rdd_868_2 to disk instead.
+26/01/05 21:48:32 WARN MemoryStore: Not enough space to cache rdd_868_4 in memory! (computed 2.4 MiB so far)
+26/01/05 21:48:32 WARN BlockManager: Persisting block rdd_868_4 to disk instead.
+26/01/05 21:48:32 WARN MemoryStore: Not enough space to cache rdd_868_0 in memory! (computed 3.6 MiB so far)
+26/01/05 21:48:32 WARN BlockManager: Persisting block rdd_868_0 to disk instead.
+26/01/05 21:48:33 WARN MemoryStore: Not enough space to cache rdd_868_6 in memory! (computed 44.3 MiB so far)
+26/01/05 21:48:33 WARN BlockManager: Persisting block rdd_868_6 to disk instead.
+26/01/05 21:48:33 WARN MemoryStore: Not enough space to cache rdd_868_7 in memory! (computed 357.6 MiB so far)
+26/01/05 21:48:33 WARN BlockManager: Persisting block rdd_868_7 to disk instead.
+26/01/05 21:48:35 WARN MemoryStore: Not enough space to cache rdd_868_7 in memory! (computed 357.6 MiB so far)
+26/01/05 21:48:35 WARN MemoryStore: Not enough space to cache rdd_868_5 in memory! (computed 156.1 MiB so far)
+26/01/05 21:48:36 WARN MemoryStore: Not enough space to cache rdd_868_4 in memory! (computed 66.5 MiB so far)
+26/01/05 21:48:36 WARN MemoryStore: Not enough space to cache rdd_868_6 in memory! (computed 44.3 MiB so far)
+26/01/05 21:48:36 WARN MemoryStore: Not enough space to cache rdd_868_0 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:36 WARN MemoryStore: Not enough space to cache rdd_868_3 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:36 WARN MemoryStore: Not enough space to cache rdd_868_1 in memory! (computed 44.3 MiB so far)
+26/01/05 21:48:36 WARN MemoryStore: Not enough space to cache rdd_868_2 in memory! (computed 44.3 MiB so far)
+[Stage 250:=======>                                                 (1 + 7) / 8][Stage 250:==============>                                          (2 + 6) / 8][Stage 250:=================================================>       (7 + 1) / 8]                                                                                26/01/05 21:48:38 WARN MemoryStore: Not enough space to cache rdd_868_5 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:38 WARN MemoryStore: Not enough space to cache rdd_868_0 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:38 WARN MemoryStore: Not enough space to cache rdd_868_2 in memory! (computed 156.1 MiB so far)
+26/01/05 21:48:38 WARN MemoryStore: Not enough space to cache rdd_868_4 in memory! (computed 156.1 MiB so far)
+26/01/05 21:48:38 WARN MemoryStore: Not enough space to cache rdd_868_3 in memory! (computed 156.1 MiB so far)
+26/01/05 21:48:38 WARN MemoryStore: Not enough space to cache rdd_868_6 in memory! (computed 156.1 MiB so far)
+26/01/05 21:48:38 WARN MemoryStore: Not enough space to cache rdd_868_1 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:38 WARN MemoryStore: Not enough space to cache rdd_868_7 in memory! (computed 100.6 MiB so far)
+[Stage 252:>                                                        (0 + 8) / 8][Stage 252:============================>                            (4 + 4) / 8][Stage 252:=================================================>       (7 + 1) / 8]                                                                                26/01/05 21:48:41 WARN MemoryStore: Not enough space to cache rdd_868_5 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:41 WARN MemoryStore: Not enough space to cache rdd_868_4 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:41 WARN MemoryStore: Not enough space to cache rdd_868_1 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:41 WARN MemoryStore: Not enough space to cache rdd_868_7 in memory! (computed 156.1 MiB so far)
+26/01/05 21:48:41 WARN MemoryStore: Not enough space to cache rdd_868_2 in memory! (computed 156.1 MiB so far)
+26/01/05 21:48:41 WARN MemoryStore: Not enough space to cache rdd_868_0 in memory! (computed 156.1 MiB so far)
+26/01/05 21:48:41 WARN MemoryStore: Not enough space to cache rdd_868_6 in memory! (computed 156.1 MiB so far)
+26/01/05 21:48:41 WARN MemoryStore: Not enough space to cache rdd_868_3 in memory! (computed 100.6 MiB so far)
+[Stage 254:>                                                        (0 + 8) / 8][Stage 254:=======>                                                 (1 + 7) / 8]                                                                                26/01/05 21:48:45 WARN MemoryStore: Not enough space to cache rdd_868_0 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:45 WARN MemoryStore: Not enough space to cache rdd_868_6 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:45 WARN MemoryStore: Not enough space to cache rdd_868_4 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:45 WARN MemoryStore: Not enough space to cache rdd_868_1 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:45 WARN MemoryStore: Not enough space to cache rdd_868_7 in memory! (computed 156.1 MiB so far)
+26/01/05 21:48:45 WARN MemoryStore: Not enough space to cache rdd_868_3 in memory! (computed 156.1 MiB so far)
+26/01/05 21:48:45 WARN MemoryStore: Not enough space to cache rdd_868_5 in memory! (computed 156.1 MiB so far)
+26/01/05 21:48:45 WARN MemoryStore: Not enough space to cache rdd_868_2 in memory! (computed 156.1 MiB so far)
+[Stage 256:>                                                        (0 + 8) / 8][Stage 256:=======>                                                 (1 + 7) / 8]                                                                                26/01/05 21:48:49 WARN MemoryStore: Not enough space to cache rdd_868_6 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:49 WARN MemoryStore: Not enough space to cache rdd_868_3 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:49 WARN MemoryStore: Not enough space to cache rdd_868_2 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:49 WARN MemoryStore: Not enough space to cache rdd_868_5 in memory! (computed 156.1 MiB so far)
+26/01/05 21:48:49 WARN MemoryStore: Not enough space to cache rdd_868_0 in memory! (computed 156.1 MiB so far)
+26/01/05 21:48:49 WARN MemoryStore: Not enough space to cache rdd_868_1 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:49 WARN MemoryStore: Not enough space to cache rdd_868_4 in memory! (computed 156.1 MiB so far)
+26/01/05 21:48:49 WARN MemoryStore: Not enough space to cache rdd_868_7 in memory! (computed 156.1 MiB so far)
+[Stage 258:>                                                        (0 + 8) / 8][Stage 258:=======>                                                 (1 + 7) / 8][Stage 258:===================================>                     (5 + 3) / 8]                                                                                26/01/05 21:48:54 WARN DAGScheduler: Broadcasting large task binary with size 1355.7 KiB
+26/01/05 21:48:54 WARN MemoryStore: Not enough space to cache rdd_868_2 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:54 WARN MemoryStore: Not enough space to cache rdd_868_1 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:54 WARN MemoryStore: Not enough space to cache rdd_868_7 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:54 WARN MemoryStore: Not enough space to cache rdd_868_6 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:54 WARN MemoryStore: Not enough space to cache rdd_868_0 in memory! (computed 156.1 MiB so far)
+26/01/05 21:48:54 WARN MemoryStore: Not enough space to cache rdd_868_3 in memory! (computed 156.1 MiB so far)
+26/01/05 21:48:54 WARN MemoryStore: Not enough space to cache rdd_868_5 in memory! (computed 156.1 MiB so far)
+26/01/05 21:48:54 WARN MemoryStore: Not enough space to cache rdd_868_4 in memory! (computed 156.1 MiB so far)
+[Stage 260:>                                                        (0 + 8) / 8][Stage 260:=======>                                                 (1 + 7) / 8][Stage 260:==============>                                          (2 + 6) / 8]                                                                                26/01/05 21:48:59 WARN DAGScheduler: Broadcasting large task binary with size 2.0 MiB
+26/01/05 21:48:59 WARN MemoryStore: Not enough space to cache rdd_868_7 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:59 WARN MemoryStore: Not enough space to cache rdd_868_6 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:59 WARN MemoryStore: Not enough space to cache rdd_868_0 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:59 WARN MemoryStore: Not enough space to cache rdd_868_2 in memory! (computed 100.6 MiB so far)
+26/01/05 21:48:59 WARN MemoryStore: Not enough space to cache rdd_868_1 in memory! (computed 156.1 MiB so far)
+26/01/05 21:48:59 WARN MemoryStore: Not enough space to cache rdd_868_5 in memory! (computed 156.1 MiB so far)
+26/01/05 21:48:59 WARN MemoryStore: Not enough space to cache rdd_868_3 in memory! (computed 156.1 MiB so far)
+26/01/05 21:48:59 WARN MemoryStore: Not enough space to cache rdd_868_4 in memory! (computed 156.1 MiB so far)
+[Stage 262:>                                                        (0 + 8) / 8][Stage 262:=======>                                                 (1 + 7) / 8][Stage 262:==============>                                          (2 + 6) / 8]                                                                                26/01/05 21:49:05 WARN DAGScheduler: Broadcasting large task binary with size 3.1 MiB
+26/01/05 21:49:05 WARN MemoryStore: Not enough space to cache rdd_868_5 in memory! (computed 100.6 MiB so far)
+26/01/05 21:49:05 WARN MemoryStore: Not enough space to cache rdd_868_0 in memory! (computed 100.6 MiB so far)
+26/01/05 21:49:05 WARN MemoryStore: Not enough space to cache rdd_868_2 in memory! (computed 100.6 MiB so far)
+26/01/05 21:49:05 WARN MemoryStore: Not enough space to cache rdd_868_4 in memory! (computed 100.6 MiB so far)
+26/01/05 21:49:05 WARN MemoryStore: Not enough space to cache rdd_868_6 in memory! (computed 156.1 MiB so far)
+26/01/05 21:49:05 WARN MemoryStore: Not enough space to cache rdd_868_7 in memory! (computed 156.1 MiB so far)
+26/01/05 21:49:05 WARN MemoryStore: Not enough space to cache rdd_868_1 in memory! (computed 156.1 MiB so far)
+26/01/05 21:49:05 WARN MemoryStore: Not enough space to cache rdd_868_3 in memory! (computed 156.1 MiB so far)
+[Stage 264:>                                                        (0 + 8) / 8][Stage 264:=======>                                                 (1 + 7) / 8][Stage 264:===================================>                     (5 + 3) / 8]                                                                                26/01/05 21:49:11 WARN DAGScheduler: Broadcasting large task binary with size 4.5 MiB
+26/01/05 21:49:11 WARN MemoryStore: Not enough space to cache rdd_868_6 in memory! (computed 156.1 MiB so far)
+26/01/05 21:49:11 WARN MemoryStore: Not enough space to cache rdd_868_3 in memory! (computed 100.6 MiB so far)
+26/01/05 21:49:11 WARN MemoryStore: Not enough space to cache rdd_868_2 in memory! (computed 100.6 MiB so far)
+26/01/05 21:49:11 WARN MemoryStore: Not enough space to cache rdd_868_0 in memory! (computed 100.6 MiB so far)
+26/01/05 21:49:11 WARN MemoryStore: Not enough space to cache rdd_868_7 in memory! (computed 156.1 MiB so far)
+26/01/05 21:49:11 WARN MemoryStore: Not enough space to cache rdd_868_5 in memory! (computed 156.1 MiB so far)
+26/01/05 21:49:11 WARN MemoryStore: Not enough space to cache rdd_868_4 in memory! (computed 100.6 MiB so far)
+26/01/05 21:49:11 WARN MemoryStore: Not enough space to cache rdd_868_1 in memory! (computed 156.1 MiB so far)
+[Stage 266:>                                                        (0 + 8) / 8][Stage 266:=======>                                                 (1 + 7) / 8][Stage 266:=====================>                                   (3 + 5) / 8]                                                                                26/01/05 21:49:19 WARN DAGScheduler: Broadcasting large task binary with size 6.3 MiB
+26/01/05 21:49:19 WARN MemoryStore: Not enough space to cache rdd_868_4 in memory! (computed 100.6 MiB so far)
+26/01/05 21:49:19 WARN MemoryStore: Not enough space to cache rdd_868_7 in memory! (computed 100.6 MiB so far)
+26/01/05 21:49:19 WARN MemoryStore: Not enough space to cache rdd_868_0 in memory! (computed 100.6 MiB so far)
+26/01/05 21:49:19 WARN MemoryStore: Not enough space to cache rdd_868_2 in memory! (computed 100.6 MiB so far)
+26/01/05 21:49:19 WARN MemoryStore: Not enough space to cache rdd_868_3 in memory! (computed 156.1 MiB so far)
+26/01/05 21:49:19 WARN MemoryStore: Not enough space to cache rdd_868_5 in memory! (computed 156.1 MiB so far)
+26/01/05 21:49:19 WARN MemoryStore: Not enough space to cache rdd_868_1 in memory! (computed 156.1 MiB so far)
+26/01/05 21:49:19 WARN MemoryStore: Not enough space to cache rdd_868_6 in memory! (computed 156.1 MiB so far)
+[Stage 268:>                                                        (0 + 8) / 8][Stage 268:=======>                                                 (1 + 7) / 8][Stage 268:==============>                                          (2 + 6) / 8][Stage 268:============================>                            (4 + 4) / 8][Stage 268:=================================================>       (7 + 1) / 8]                                                                                INFO:ml_sentiment_classifier:✅ Entraînement terminé en 91.21s
+INFO:ml_sentiment_classifier:
+============================================================
+INFO:ml_sentiment_classifier:📊 ÉVALUATION DU MODÈLE
+INFO:ml_sentiment_classifier:============================================================
+
+INFO:ml_sentiment_classifier:🔮 Génération des prédictions...
+26/01/05 21:49:27 WARN DAGScheduler: Broadcasting large task binary with size 4.0 MiB
+[Stage 270:>                                                        (0 + 8) / 8][Stage 270:=======>                                                 (1 + 7) / 8][Stage 270:=================================================>       (7 + 1) / 8]                                                                                26/01/05 21:49:40 WARN DAGScheduler: Broadcasting large task binary with size 4.0 MiB
+[Stage 272:>                                                        (0 + 8) / 8][Stage 272:=======>                                                 (1 + 7) / 8][Stage 272:==============>                                          (2 + 6) / 8][Stage 272:==========================================>              (6 + 2) / 8]                                                                                26/01/05 21:49:52 WARN DAGScheduler: Broadcasting large task binary with size 4.0 MiB
+[Stage 274:>                                                        (0 + 8) / 8][Stage 274:=======>                                                 (1 + 7) / 8][Stage 274:==============>                                          (2 + 6) / 8][Stage 274:==========================================>              (6 + 2) / 8]                                                                                26/01/05 21:50:04 WARN DAGScheduler: Broadcasting large task binary with size 4.0 MiB
+[Stage 276:>                                                        (0 + 8) / 8][Stage 276:=======>                                                 (1 + 7) / 8][Stage 276:============================>                            (4 + 4) / 8]                                                                                INFO:ml_sentiment_classifier:📈 MÉTRIQUES DE PERFORMANCE:
+
+INFO:ml_sentiment_classifier:  Accuracy:  0.6721 (67.21%)
+INFO:ml_sentiment_classifier:  F1-Score:  0.6718
+INFO:ml_sentiment_classifier:  Precision: 0.6725
+INFO:ml_sentiment_classifier:  Recall:    0.6721
+INFO:ml_sentiment_classifier:
+  ⚠️  Modèle acceptable (Accuracy > 65%)
+INFO:ml_sentiment_classifier:
+🔍 Matrice de confusion:
+26/01/05 21:50:17 WARN DAGScheduler: Broadcasting large task binary with size 4.0 MiB
+[Stage 278:>                                                        (0 + 8) / 8][Stage 278:=======>                                                 (1 + 7) / 8][Stage 278:============================>                            (4 + 4) / 8]26/01/05 21:50:29 WARN DAGScheduler: Broadcasting large task binary with size 3.9 MiB
+                                                                                INFO:ml_sentiment_classifier:
+💬 Exemples de prédictions:
+
+26/01/05 21:50:29 WARN DAGScheduler: Broadcasting large task binary with size 4.0 MiB
+[Stage 281:>                                                        (0 + 1) / 1]                                                                                INFO:ml_sentiment_classifier:
+============================================================
+INFO:ml_sentiment_classifier:📊 RÉSUMÉ
+INFO:ml_sentiment_classifier:============================================================
+
+INFO:ml_sentiment_classifier:Modèle                      Accuracy         F1    Precision
+INFO:ml_sentiment_classifier:────────────────────────────────────────────────────────────
+INFO:ml_sentiment_classifier:logistic_regression           0.7102     0.7102       0.7103
+INFO:ml_sentiment_classifier:naive_bayes                   0.6991     0.6991       0.6991
+INFO:ml_sentiment_classifier:random_forest                 0.6721     0.6718       0.6725
+INFO:ml_sentiment_classifier:
+🏆 Meilleur: logistic_regression (Accuracy=0.7102)
+INFO:__main__:
+📊 ÉTAPE 5/5: Création des visualisations...
+INFO:__main__:------------------------------------------------------------
+[Stage 282:>                                                        (0 + 8) / 8][Stage 282:=======>                                                 (1 + 7) / 8][Stage 282:==============>                                          (2 + 6) / 8]                                                                                INFO:__main__:Échantillon pour visualisation: 50,000 lignes
+ERROR:__main__:
+❌ ERREUR: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column or function parameter with name `timestamp` cannot be resolved. Did you mean one of the following? [`ids`, `text`, `date`, `flag`, `sentiment`].;
+'Project [text#5, sentiment_label#1465, 'timestamp, topic#1259, 'retweet_count, 'favorite_count, word_count#1116, text_length#1127, hashtag_count#1202]
++- GlobalLimit 50000
+   +- LocalLimit 50000
+      +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, tokens#1106, word_count#1116, text_length#1127, avg_word_length#1140, uppercase_ratio#1154, exclamation_count#1169, question_count#1185, hashtag_count#1202, mention_count#1220, emoji_count#1239, topic#1259, CASE WHEN (sentiment#0 = 0) THEN negative WHEN (sentiment#0 = 2) THEN neutral WHEN (sentiment#0 = 4) THEN positive ELSE neutral END AS sentiment_label#1465]
+         +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, tokens#1106, word_count#1116, text_length#1127, avg_word_length#1140, uppercase_ratio#1154, exclamation_count#1169, question_count#1185, hashtag_count#1202, mention_count#1220, emoji_count#1239, detect_topic(tokens#1106)#1258 AS topic#1259]
+            +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, tokens#1106, word_count#1116, text_length#1127, avg_word_length#1140, uppercase_ratio#1154, exclamation_count#1169, question_count#1185, hashtag_count#1202, mention_count#1220, count_emojis(text#5)#1238 AS emoji_count#1239]
+               +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, tokens#1106, word_count#1116, text_length#1127, avg_word_length#1140, uppercase_ratio#1154, exclamation_count#1169, question_count#1185, hashtag_count#1202, count_mentions(text#5)#1219 AS mention_count#1220]
+                  +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, tokens#1106, word_count#1116, text_length#1127, avg_word_length#1140, uppercase_ratio#1154, exclamation_count#1169, question_count#1185, count_hashtags(text#5)#1201 AS hashtag_count#1202]
+                     +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, tokens#1106, word_count#1116, text_length#1127, avg_word_length#1140, uppercase_ratio#1154, exclamation_count#1169, count_questions(text#5)#1184 AS question_count#1185]
+                        +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, tokens#1106, word_count#1116, text_length#1127, avg_word_length#1140, uppercase_ratio#1154, count_exclamations(text#5)#1168 AS exclamation_count#1169]
+                           +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, tokens#1106, word_count#1116, text_length#1127, avg_word_length#1140, uppercase_ratio(text#5)#1153 AS uppercase_ratio#1154]
+                              +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, tokens#1106, word_count#1116, text_length#1127, avg_word_length(tokens#1106)#1139 AS avg_word_length#1140]
+                                 +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, tokens#1106, word_count#1116, length(text#5) AS text_length#1127]
+                                    +- Filter (word_count#1116 >= 3)
+                                       +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, tokens#1106, size(tokens#1106, true) AS word_count#1116]
+                                          +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, <lambda>(tokens#1092)#1105 AS tokens#1106]
+                                             +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, UDF(tokens_raw#1077) AS tokens#1092]
+                                                +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, UDF(clean_text#904) AS tokens_raw#1077]
+                                                   +- Filter ((length(clean_text#904) >= 10) AND (length(clean_text#904) <= 500))
+                                                      +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, trim(clean_text#896, None) AS clean_text#904]
+                                                         +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, regexp_replace(clean_text#888, \s+,  , 1) AS clean_text#896]
+                                                            +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, regexp_replace(clean_text#880, [^a-z0-9\s],  , 1) AS clean_text#888]
+                                                               +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, regexp_replace(clean_text#872, #,  , 1) AS clean_text#880]
+                                                                  +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, regexp_replace(clean_text#864, @\w+, , 1) AS clean_text#872]
+                                                                     +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, regexp_replace(clean_text#856, http[s]?://(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\\(\\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+, , 1) AS clean_text#864]
+                                                                        +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, lower(clean_text#848) AS clean_text#856]
+                                                                           +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, text#5 AS clean_text#848]
+                                                                              +- Relation [sentiment#0,ids#1,date#2,flag#3,user#4,text#5] csv
+
+Traceback (most recent call last):
+  File "/Users/youssefaitelourf/Desktop/Projets Perso/Big Data Spark Project/src/main_pipeline.py", line 116, in main
+    df_pandas = df_sample.select(
+                ^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/pyspark/sql/dataframe.py", line 3229, in select
+    jdf = self._jdf.select(self._jcols(*cols))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/py4j/java_gateway.py", line 1322, in __call__
+    return_value = get_return_value(
+                   ^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/site-packages/pyspark/errors/exceptions/captured.py", line 185, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column or function parameter with name `timestamp` cannot be resolved. Did you mean one of the following? [`ids`, `text`, `date`, `flag`, `sentiment`].;
+'Project [text#5, sentiment_label#1465, 'timestamp, topic#1259, 'retweet_count, 'favorite_count, word_count#1116, text_length#1127, hashtag_count#1202]
++- GlobalLimit 50000
+   +- LocalLimit 50000
+      +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, tokens#1106, word_count#1116, text_length#1127, avg_word_length#1140, uppercase_ratio#1154, exclamation_count#1169, question_count#1185, hashtag_count#1202, mention_count#1220, emoji_count#1239, topic#1259, CASE WHEN (sentiment#0 = 0) THEN negative WHEN (sentiment#0 = 2) THEN neutral WHEN (sentiment#0 = 4) THEN positive ELSE neutral END AS sentiment_label#1465]
+         +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, tokens#1106, word_count#1116, text_length#1127, avg_word_length#1140, uppercase_ratio#1154, exclamation_count#1169, question_count#1185, hashtag_count#1202, mention_count#1220, emoji_count#1239, detect_topic(tokens#1106)#1258 AS topic#1259]
+            +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, tokens#1106, word_count#1116, text_length#1127, avg_word_length#1140, uppercase_ratio#1154, exclamation_count#1169, question_count#1185, hashtag_count#1202, mention_count#1220, count_emojis(text#5)#1238 AS emoji_count#1239]
+               +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, tokens#1106, word_count#1116, text_length#1127, avg_word_length#1140, uppercase_ratio#1154, exclamation_count#1169, question_count#1185, hashtag_count#1202, count_mentions(text#5)#1219 AS mention_count#1220]
+                  +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, tokens#1106, word_count#1116, text_length#1127, avg_word_length#1140, uppercase_ratio#1154, exclamation_count#1169, question_count#1185, count_hashtags(text#5)#1201 AS hashtag_count#1202]
+                     +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, tokens#1106, word_count#1116, text_length#1127, avg_word_length#1140, uppercase_ratio#1154, exclamation_count#1169, count_questions(text#5)#1184 AS question_count#1185]
+                        +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, tokens#1106, word_count#1116, text_length#1127, avg_word_length#1140, uppercase_ratio#1154, count_exclamations(text#5)#1168 AS exclamation_count#1169]
+                           +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, tokens#1106, word_count#1116, text_length#1127, avg_word_length#1140, uppercase_ratio(text#5)#1153 AS uppercase_ratio#1154]
+                              +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, tokens#1106, word_count#1116, text_length#1127, avg_word_length(tokens#1106)#1139 AS avg_word_length#1140]
+                                 +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, tokens#1106, word_count#1116, length(text#5) AS text_length#1127]
+                                    +- Filter (word_count#1116 >= 3)
+                                       +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, tokens#1106, size(tokens#1106, true) AS word_count#1116]
+                                          +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, <lambda>(tokens#1092)#1105 AS tokens#1106]
+                                             +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, tokens_raw#1077, UDF(tokens_raw#1077) AS tokens#1092]
+                                                +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, clean_text#904, UDF(clean_text#904) AS tokens_raw#1077]
+                                                   +- Filter ((length(clean_text#904) >= 10) AND (length(clean_text#904) <= 500))
+                                                      +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, trim(clean_text#896, None) AS clean_text#904]
+                                                         +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, regexp_replace(clean_text#888, \s+,  , 1) AS clean_text#896]
+                                                            +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, regexp_replace(clean_text#880, [^a-z0-9\s],  , 1) AS clean_text#888]
+                                                               +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, regexp_replace(clean_text#872, #,  , 1) AS clean_text#880]
+                                                                  +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, regexp_replace(clean_text#864, @\w+, , 1) AS clean_text#872]
+                                                                     +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, regexp_replace(clean_text#856, http[s]?://(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\\(\\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+, , 1) AS clean_text#864]
+                                                                        +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, lower(clean_text#848) AS clean_text#856]
+                                                                           +- Project [sentiment#0, ids#1, date#2, flag#3, user#4, text#5, text#5 AS clean_text#848]
+                                                                              +- Relation [sentiment#0,ids#1,date#2,flag#3,user#4,text#5] csv
+
+INFO:data_loader_social:🛑 Arrêt de Spark...
+INFO:__main__:
+🛑 Session Spark arrêtée
+root
+ |-- sentiment: integer (nullable = true)
+ |-- ids: string (nullable = true)
+ |-- date: string (nullable = true)
+ |-- flag: string (nullable = true)
+ |-- user: string (nullable = true)
+ |-- text: string (nullable = true)
+
++---------+----------+----------------------------+--------+---------------+--------------------------------------------------+
+|sentiment|       ids|                        date|    flag|           user|                                              text|
++---------+----------+----------------------------+--------+---------------+--------------------------------------------------+
+|        0|1467810369|Mon Apr 06 22:19:45 PDT 2009|NO_QUERY|_TheSpecialOne_|@switchfoot http://twitpic.com/2y1zl - Awww, th...|
+|        0|1467810672|Mon Apr 06 22:19:49 PDT 2009|NO_QUERY|  scotthamilton|is upset that he can't update his Facebook by t...|
+|        0|1467810917|Mon Apr 06 22:19:53 PDT 2009|NO_QUERY|       mattycus|@Kenichan I dived many times for the ball. Mana...|
+|        0|1467811184|Mon Apr 06 22:19:57 PDT 2009|NO_QUERY|        ElleCTF|   my whole body feels itchy and like its on fire |
+|        0|1467811193|Mon Apr 06 22:19:57 PDT 2009|NO_QUERY|         Karoli|@nationwideclass no, it's not behaving at all. ...|
++---------+----------+----------------------------+--------+---------------+--------------------------------------------------+
+only showing top 5 rows
+
++---------+------+
+|sentiment| count|
++---------+------+
+|        0|800000|
+|        4|800000|
++---------+------+
+
++-------------+-------+
+|        topic|  count|
++-------------+-------+
+|      general|1343241|
+|entertainment|  35852|
+|       sports|  19366|
+|      finance|   7588|
+|   technology|   4152|
+|     politics|   3061|
+|       health|   2477|
++-------------+-------+
+
++---------------+------+----------+
+|sentiment_label| count|percentage|
++---------------+------+----------+
+|       negative|715329|     50.53|
+|       positive|700408|     49.47|
++---------------+------+----------+
+
++---------------+-----------------+-----------------+
+|sentiment_label|       avg_length|        avg_words|
++---------------+-----------------+-----------------+
+|       negative|80.00443711914377|7.868531822420173|
+|       positive|80.19851572226473|7.651331795182236|
++---------------+-----------------+-----------------+
+
++-------------+-------+
+|        topic|  count|
++-------------+-------+
+|      general|1343241|
+|entertainment|  35852|
+|       sports|  19366|
+|      finance|   7588|
+|   technology|   4152|
+|     politics|   3061|
+|       health|   2477|
++-------------+-------+
+
++-------------+---------------+------+
+|        topic|sentiment_label| count|
++-------------+---------------+------+
+|entertainment|       positive| 21451|
+|entertainment|       negative| 14401|
+|      finance|       negative|  4679|
+|      finance|       positive|  2909|
+|      general|       negative|681924|
+|      general|       positive|661317|
+|       health|       negative|  1635|
+|       health|       positive|   842|
+|     politics|       positive|  1879|
+|     politics|       negative|  1182|
+|       sports|       positive| 10094|
+|       sports|       negative|  9272|
+|   technology|       negative|  2236|
+|   technology|       positive|  1916|
++-------------+---------------+------+
+
++-------------+-------+--------------------+
+|        topic|  count|       avg_sentiment|
++-------------+-------+--------------------+
+|     politics|   3061|   0.227703364913427|
+|entertainment|  35852| 0.19664174941425863|
+|       sports|  19366| 0.04244552308168956|
+|      general|1343241|-0.01534125298438...|
+|   technology|   4152|-0.07707129094412331|
+|      finance|   7588|-0.23326304691618344|
+|       health|   2477|-0.32014533710133225|
++-------------+-------+--------------------+
+
++---------------+----------+
+|           user|post_count|
++---------------+----------+
+|       lost_dog|       549|
+|        webwoke|       345|
+|    VioletsCRUK|       267|
+|SallytheShizzle|       255|
+|    what_bugs_u|       245|
+|       tsarnick|       225|
+|         wowlew|       212|
+|      shanajaca|       212|
+|    mcraddictal|       205|
+|         keza34|       203|
++---------------+----------+
+
++-------------+-------+
+|hashtag_count|  count|
++-------------+-------+
+|            0|1381563|
+|            1|  29434|
+|            2|   3350|
+|            3|    778|
+|            4|    246|
+|            5|     73|
+|            6|     64|
+|            7|     61|
+|            8|     49|
+|            9|     31|
++-------------+-------+
+only showing top 10 rows
+
++---------------+--------------------+
+|sentiment_label|        avg_hashtags|
++---------------+--------------------+
+|       negative| 0.02514786902250573|
+|       positive|0.034794005779488525|
++---------------+--------------------+
+
++-----+----------+------+
+|label|prediction| count|
++-----+----------+------+
+|  0.0|       0.0|101402|
+|  0.0|       1.0| 41699|
+|  1.0|       0.0| 40211|
+|  1.0|       1.0| 99349|
++-----+----------+------+
+
++---------------+-----+----------+
+|sentiment_label|label|prediction|
++---------------+-----+----------+
+|negative       |0.0  |0.0       |
+|negative       |0.0  |0.0       |
+|negative       |0.0  |0.0       |
+|negative       |0.0  |0.0       |
+|negative       |0.0  |1.0       |
+|negative       |0.0  |0.0       |
+|negative       |0.0  |0.0       |
+|negative       |0.0  |0.0       |
+|negative       |0.0  |1.0       |
+|negative       |0.0  |0.0       |
++---------------+-----+----------+
+
++-----+----------+------+
+|label|prediction| count|
++-----+----------+------+
+|  0.0|       0.0|100543|
+|  0.0|       1.0| 42558|
+|  1.0|       0.0| 42488|
+|  1.0|       1.0| 97072|
++-----+----------+------+
+
++---------------+-----+----------+
+|sentiment_label|label|prediction|
++---------------+-----+----------+
+|negative       |0.0  |0.0       |
+|negative       |0.0  |0.0       |
+|negative       |0.0  |0.0       |
+|negative       |0.0  |0.0       |
+|negative       |0.0  |1.0       |
+|negative       |0.0  |0.0       |
+|negative       |0.0  |0.0       |
+|negative       |0.0  |0.0       |
+|negative       |0.0  |1.0       |
+|negative       |0.0  |0.0       |
++---------------+-----+----------+
+
++-----+----------+------+
+|label|prediction| count|
++-----+----------+------+
+|  0.0|       0.0|100792|
+|  0.0|       1.0| 42309|
+|  1.0|       0.0| 50362|
+|  1.0|       1.0| 89198|
++-----+----------+------+
+
++---------------+-----+----------+
+|sentiment_label|label|prediction|
++---------------+-----+----------+
+|negative       |0.0  |0.0       |
+|negative       |0.0  |0.0       |
+|negative       |0.0  |0.0       |
+|negative       |0.0  |0.0       |
+|negative       |0.0  |0.0       |
+|negative       |0.0  |0.0       |
+|negative       |0.0  |1.0       |
+|negative       |0.0  |0.0       |
+|negative       |0.0  |1.0       |
+|negative       |0.0  |0.0       |
++---------------+-----+----------+
+
+INFO:py4j.clientserver:Closing down clientserver connection

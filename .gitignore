@@ -1,0 +1,88 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints
+
+# PyCharm
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Spark
+derby.log
+metastore_db/
+spark-warehouse/
+*.parquet
+*.orc
+
+# Data files (ne pas commit les gros fichiers)
+data/raw/*.csv
+data/raw/*.json
+data/raw/*.parquet
+data/processed/*.parquet
+*.csv
+*.json
+*.txt.gz
+*.zip
+
+# Models
+models/*.pkl
+models/*.h5
+models/*.model
+
+# Output files
+output/*.png
+output/*.jpg
+output/*.pdf
+output/*.html
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# Environment variables
+.env
+.env.local
+
+# Temporary files
+tmp/
+temp/
+*.tmp
